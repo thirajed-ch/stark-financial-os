@@ -1,28 +1,30 @@
-# STARK Personal Finance Command Center v3
+# STARK Command Center v3.1 — Audited build
 
-## Files to publish at the root of the GitHub Pages repository
-- `index.html` — the application
-- `manifest.webmanifest` — PWA install metadata
-- `sw.js` — service worker and cache update rules
-- `icon-192.png` and `icon-512.png` — app icons
-- `icon.svg` — optional vector icon
+## Files to publish
+Upload all files to the ROOT of the GitHub Pages repository (same level as index.html):
+- index.html
+- manifest.webmanifest
+- sw.js
+- icon-192.png
+- icon-512.png
+- icon.svg
 
-## Deploy
-1. Back up the current `index.html` and PWA files.
-2. Upload/replace all files above in the repository root on the `main` branch.
-3. Commit the changes.
-4. Wait for GitHub Pages to publish.
-5. Open the site in Safari. Use Share → Add to Home Screen to install it.
-
-## Data and privacy
-- The app starts with empty transaction, plan, asset, and goal data. Category names are starter labels only; amounts are blank.
-- Data is stored in this browser's Local Storage. It does not sync between devices automatically.
-- Use Backup & Data → Export Backup regularly.
-- The new app uses its own storage namespace (`stark_command_v3`) and does not automatically import data from earlier STARK versions.
+## Release steps
+1. Export a backup from the existing app before replacing files.
+2. Keep a copy of the current index.html and PWA files.
+3. Replace index.html and sw.js; upload/replace the manifest and icons.
+4. Commit all changed files to the publishing branch and wait for GitHub Pages.
+5. Open the site in Safari Private Browsing once to avoid the previous service-worker cache.
 
 ## Accounting rules
-- Cash expense: increases expense and reduces cash.
-- Credit-card expense: increases expense and card debt, but does not reduce cash immediately.
-- Card payment: reduces cash and card debt; it is not counted as a second expense.
+- Cash expense: increases expenses and reduces cash.
+- Credit-card expense: increases expenses and card liability; it does not reduce cash at purchase time.
+- Card payment: reduces cash and card liability; it is not counted as a second expense.
 - Savings/investment: reduces cash and is tracked separately from consumption expenses.
-- The 12-month projection uses the monthly budget, actual transactions already entered, and the separate planned card-payment amount.
+- Month-end cash is not shown as a numeric amount until an opening cash balance is entered or carried forward.
+- Expense plan totals are derived from the sum of expense category budgets. Cash/card allocations are derived from each category's payment method or recognized aggregate categories.
+- Forecast card payment uses the greater of the planned payment and actual payment already recorded.
+
+## Data
+The app stores data in browser Local Storage; it does not sync across devices. Export JSON backup regularly.
+The audited app keeps the existing v3 storage namespace (`stark_command_v3`).
