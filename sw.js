@@ -1,4 +1,4 @@
-const CACHE_NAME='stark-financial-os-4.1.1';
+const CACHE_NAME='stark-financial-os-5.0';
 const APP_FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon.svg'];
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{

@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-touch-icon" href="./icon-192.png">
 <link rel="manifest" href="./manifest.webmanifest">
-<title>STARK Financial OS 4.1</title>
+<title>STARK Financial OS 5.0</title>
 <style>
 :root{--navy:#142845;--navy2:#203b60;--gold:#d6b46a;--bg:#f4f6f9;--surface:#fff;--ink:#192a42;--muted:#7f8ca0;--line:#e8edf3;--green:#19845b;--red:#c14d58;--blue:#5277a8;--softgreen:#eaf5ef;--softred:#fbefef;--softblue:#eef3f9;--softgold:#f8f3e8;--shadow:0 5px 18px rgba(20,40,69,.045)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}input,select{color:var(--ink)}
@@ -35,12 +35,91 @@
 .toast{position:fixed;z-index:80;display:none;bottom:calc(76px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--navy);color:white;border-radius:10px;padding:9px 13px;font-size:10px;white-space:nowrap;max-width:90vw}
 @media(min-width:760px){.app{padding-bottom:25px}.bottomnav{display:none}.header{position:relative}.searchwrap{padding-bottom:12px}.desktopnav{top:0}.main{padding:23px}.modalback{align-items:center}.modal{border-radius:19px}}
 @media(max-width:759px){.main{padding:12px}.header{padding-left:13px;padding-right:13px}.desktopnav{display:none}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.metric-value{font-size:19px}.grid2{grid-template-columns:1fr}.quickgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.categorygrid{grid-template-columns:1fr}.pagehead .title{font-size:21px}.picker input{width:65px}.card{padding:12px}.section{margin-top:9px}}
+
+/* STARK 5.0 — iPhone-first visual system. Presentation only; no accounting logic changed. */
+:root{
+ --navy:#14243e;--navy2:#203b60;--gold:#d2b36d;--bg:#f3f5f8;--surface:#fff;
+ --ink:#1d2b42;--muted:#7f8ba0;--line:#e7ecf2;--green:#2e805d;--red:#b95760;
+ --blue:#587bb2;--softgreen:#edf6f0;--softred:#fbf0f0;--softblue:#eff3f9;
+ --softgold:#f8f3e8;--shadow:0 8px 24px rgba(20,36,62,.055)
+}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{background:linear-gradient(180deg,#e9eef5 0,#f4f6f9 340px);color:var(--ink);-webkit-font-smoothing:antialiased}
+.app{max-width:1120px;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+.header{padding:calc(13px + env(safe-area-inset-top)) 17px 16px;background:linear-gradient(125deg,#12223b 0%,#1b3558 72%,#29476c 100%);box-shadow:0 12px 30px rgba(16,31,56,.16)}
+.headrow{min-height:48px;gap:12px}
+.brand{gap:11px}.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(145deg,#f0d38c,#b18d45);border:0;color:#14243e;box-shadow:0 5px 14px #0002;font-size:22px}
+.brand b{font-size:19px;letter-spacing:2.6px}.brand small{font-size:9px;letter-spacing:2px;color:#c6d0df}
+.head-actions{gap:7px}.headbtn{border:1px solid #ffffff30;background:#ffffff12;border-radius:13px;padding:10px 13px;color:#f5f7fb;font-size:11px}
+.desktopnav{background:#fff;border-bottom:1px solid var(--line);padding:7px 16px;top:70px;box-shadow:0 4px 14px #14284508}
+.desktopnav button{padding:12px 15px;font-size:11px;border-radius:11px}
+.desktopnav button.active{background:#f6f2e8;color:var(--navy);border-bottom:2px solid var(--gold)}
+.main{padding:20px 18px}
+.pagehead{align-items:flex-end;margin:5px 0 17px;gap:12px}
+.eyebrow{font-size:9px;letter-spacing:2px;color:#8b97aa;font-weight:900}
+.title{font-size:27px;letter-spacing:-.65px;font-weight:850;color:#17263d;margin:5px 0}
+.subtitle{font-size:11px;line-height:1.6;color:#8793a6}
+.picker{gap:6px}.picker select,.picker input,.iconbtn{border:1px solid #e1e7ef;background:#fff;border-radius:12px;min-height:42px;padding:8px 11px;font-size:12px}
+.cards{gap:11px}.card{border:1px solid #e8edf3;border-radius:20px;background:#fff;padding:17px;box-shadow:var(--shadow)}
+.metric-label{font-size:10px;font-weight:800;color:#8290a5}
+.metric-value{font-size:25px;font-weight:900;letter-spacing:-.7px;margin:8px 0 4px}
+.metric-foot{font-size:10px;color:#8a96a8}
+#homeMetrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#homeMetrics>.card:first-child{grid-column:1/-1;background:linear-gradient(125deg,#142844,#23466d);border:0;color:#fff;padding:21px 20px;min-height:132px;position:relative;overflow:hidden}
+#homeMetrics>.card:first-child:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #ffffff18;border-radius:50%;right:-42px;top:-65px;box-shadow:0 0 0 24px #ffffff08,0 0 0 48px #ffffff05;pointer-events:none}
+#homeMetrics>.card:first-child .metric-label,#homeMetrics>.card:first-child .metric-foot{color:#c6d2e2}
+#homeMetrics>.card:first-child .metric-value{font-size:34px;color:#f2d58f}
+#homeMetrics>.card:not(:first-child){min-height:100px;padding:14px}
+#homeMetrics>.card:not(:first-child) .metric-value{font-size:22px}
+.grid2{gap:12px}.section{margin-top:13px}
+.sectionhead{gap:10px;margin-bottom:12px}
+.sectionhead h2,.card h2{font-size:14px;letter-spacing:-.2px}
+.pill{border-radius:999px;background:#f1f4f8;color:#7c899d;padding:6px 10px;font-size:9px;letter-spacing:1px}
+.quickgrid{gap:9px}.quick{min-height:72px;border:1px solid #e8edf3;border-radius:16px;background:#fff;padding:12px;box-shadow:0 3px 12px #14284506;gap:10px}
+.quickicon{width:40px;height:40px;flex:0 0 40px;border-radius:13px;font-size:20px}
+.quick b{font-size:11px}.quick small{font-size:9px;color:#8995a7}
+.budgetline{padding:12px 0}.budgetname{font-size:11px}.budgetnum{font-size:10px}
+.chart{height:155px}.chartbars i{width:10px}
+.txrow{padding:12px 0;grid-template-columns:40px minmax(0,1fr) auto;gap:10px}
+.txicon{width:38px;height:38px;border-radius:13px}.txname{font-size:11px}.txmeta{font-size:9px}.txamount{font-size:12px}
+.btn{border-radius:12px;padding:10px 13px;font-size:11px}
+.btn.primary{background:var(--navy);border-color:var(--navy);box-shadow:0 5px 12px #14284520}
+.field label{font-size:10px}.field input,.field select,.field textarea{border-radius:12px;padding:12px;font-size:13px}
+.categorygrid{gap:9px}.budgetitem{border-radius:15px;padding:12px}
+.tablewrap{border-radius:15px}table{font-size:10px}th,td{padding:11px}
+.notice{font-size:10px;padding:12px 14px;border-radius:14px}
+.bottomnav{min-height:68px;border-top:1px solid #e7ebf1;padding:7px 8px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -8px 25px #17263d0a}
+.bottomnav button{font-size:9px;min-width:52px;padding:5px 4px}
+.bottomnav button b{font-size:20px;margin-bottom:3px}
+.bottomnav .plus{width:51px;height:49px;border-radius:16px;font-size:25px;box-shadow:0 7px 18px #14284530}
+.modal{border-radius:24px;padding:20px}.amountbox{border-radius:16px;padding:13px}
+@media(max-width:759px){
+ .main{padding:17px 14px}.header{padding-left:16px;padding-right:16px}
+ .pagehead{align-items:flex-start;flex-direction:column}.title{font-size:25px}
+ .picker{width:100%;display:grid;grid-template-columns:42px minmax(0,1fr) minmax(0,1fr) 42px}
+ .picker select,.picker input{width:100%;min-width:0}
+ #homeMetrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ #homeMetrics>.card:first-child{grid-column:1/-1;min-height:126px}
+ #homeMetrics>.card:not(:first-child){min-height:96px;padding:13px}
+ .cards{gap:9px}.card{padding:15px;border-radius:19px}
+ .grid2{grid-template-columns:1fr;gap:10px}
+ .quickgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .quick{padding:11px;min-height:70px}
+ .categorygrid{grid-template-columns:1fr}
+ .bottomnav button{min-width:48px}
+}
+@media(min-width:760px){
+ #homeMetrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #homeMetrics>.card:first-child{grid-column:span 2}
+ .main{padding:26px}
+}
+
 </style>
 </head>
 <body>
 <div class="app">
 <header class="header">
- <div class="headrow"><div class="brand"><div class="logo">S</div><div><b>STARK</b><small>FINANCIAL OS · 4.1</small></div></div><div class="head-actions"><button class="headbtn" onclick="openPage('settings')">⚙ ตั้งค่า</button></div></div>
+ <div class="headrow"><div class="brand"><div class="logo">S</div><div><b>STARK</b><small>FINANCIAL OS · 5.0</small></div></div><div class="head-actions"><button class="headbtn" onclick="openPage('settings')">⚙ ตั้งค่า</button></div></div>
 </header>
 <div class="searchwrap"><div class="searchbox"><span>⌕</span><input id="globalSearch" type="search" placeholder="ค้นหารายการ หมวดหมู่ หรือจำนวนเงิน..." oninput="globalSearch(this.value)"><button onclick="clearSearch()" aria-label="ล้างคำค้น">×</button></div></div>
 <nav class="desktopnav" id="desktopnav"></nav>

@@ -1,4 +1,4 @@
-STARK Financial OS 4.1.1 — GitHub Pages upload package
+STARK Financial OS 5.0 — GitHub Pages upload package
 
 UPLOAD STEPS
 1. Open the existing STARK app and use Settings > ดาวน์โหลด Backup JSON.
